@@ -1,25 +1,29 @@
-# Twiggy image assets
+# Twiggy image asset repository
 
-This repository hosts the generated, per-record image collection for Twiggy.
+This repository has been initialized for the Twiggy menu image collection.
 
-## Contents
+## Image bundle
 
-- `assets/twiggy-menu-images.tar.gz` — compressed bundle containing all generated image files and the ID manifest.
-- `scripts/restore-menu-images.sh` — extracts the bundle into `public/assets/menu-images/`.
-- `public/assets/menu-images/dishes/` — 3,000 dish thumbnails keyed by dish ID (created by the restore script).
-- `public/assets/menu-images/restaurants/` — 120 restaurant thumbnails keyed by restaurant ID (created by the restore script).
-- `public/assets/menu-images/image-manifest.json` — ID-to-image-path mapping (created by the restore script).
+The complete image-only bundle is available as `Twiggy-menu-images-only.zip` in the ChatGPT conversation where it was prepared. It contains:
 
-## Restore the image folders
+- 3,000 dish SVG thumbnails, keyed by dish ID.
+- 120 restaurant SVG thumbnails, keyed by restaurant ID.
+- `image-manifest.json`, mapping every record ID to its image path.
 
-After cloning this repository, run:
+## Add the image files
 
-```bash
-bash scripts/restore-menu-images.sh
+Extract the ZIP so the repository contains:
+
+```
+public/assets/menu-images/
+  dishes/
+  restaurants/
+  image-manifest.json
+  README.txt
 ```
 
-The script writes the image folders locally. The source archive remains unchanged.
+Then commit and push that folder to this repository.
 
 ## Notes
 
-The assets are lightweight, individually generated illustrated SVG thumbnails, not photorealistic food photographs. The image pack is separate from the Twiggy application source; no application code or dataset files are modified here.
+The thumbnails are individually generated illustrated SVGs, not photorealistic food photos. The app code and the original CSV/JSON datasets are intentionally not included or modified in this image-only repository.
